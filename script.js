@@ -1,0 +1,228 @@
+// Puzzle Pieces
+const ITEMS = [
+    {
+        id:'mug', label:'☕', name:'Mug',
+        msg:"I can't wait to drink coffee and/or tea together. Maybe some fancy wine? (Hopefully Sox doesn't knock it off)",
+        x: 759, y: 1392, w: 81, h: 77,
+        pieceIdx: 0, found: false
+    },
+    {
+        id:'monitor', label:'🖥️', name:'Monitor',
+        msg:"I'm excited to watch shows together every night. Severance Season 3! (Mobius can watch with us)",
+        x: 1496, y: 798, w: 656, h: 540,
+        pieceIdx: 1, found: false
+    },
+    {
+        id:'speaker', label:'🎙️', name:'Speaker',
+        msg:"We can listen to Zach Bryan, Dayglow, and more music together while we game",
+        x: 655, y: 1141, w: 58, h: 65,
+        pieceIdx: 2, found: false
+    },
+    {
+        id:'notebook', label:'📓', name:'Notebook',
+        msg:"We can study/work together while you're working and I'm studying!",
+        x: 1037, y: 1500, w: 119, h: 116,
+        pieceIdx: 3, found: false
+    },
+    {
+        id:'controller', label:'🎮', name:'Controller',
+        msg:"Let's play RE6 and other games in-person together, just like in Santa Barbara!",
+        x: 24, y: 278, w: 40, h: 25,
+        pieceIdx: 4, found: false
+    },
+    {
+        id:'snacks', label:'🍿', name:'Snacks',
+        msg:"Eating snacks and McDonald's while playing League of Legends together will be very fun!!",
+        x: 640, y: 1612, w: 308, h: 177,
+        pieceIdx: 5, found: false
+    }
+];
+
+// Build Puzzle Slots
+const grid = document.getElementById('puzzle-grid');
+ITEMS.forEach(item => {
+    const slot = document.createElement('div');
+    slot.className = 'puzzle-slot';
+    slot.id = `slot-${item.pieceIdx}`;
+    slot.innerHTML = `<span class="slot-icon">${item.label}</span><span class="slot-empty">?</span>`;
+    grid.appendChild(slot);
+});
+
+function onItemFound(item) {
+    document.getElementById(`slot-${item.pieceIdx}`).classList.add('found');
+    const found = ITEMS.filter(i => i.found).length;
+    document.getElementById('progress-text').textContent = `${found} / 6`;
+    document.getElementById('progress-fill').style.width = `${(found/6)*100}%`;
+
+    const log = document.getElementById('message-log');
+    const empty = log.querySelector('.log-empty');
+    if (empty) empty.remove();
+
+    if (found > 1) {
+        const div = document.createElement('div');
+        div.className = 'log-divider';
+        div.innerHTML = '<span>☽</span>';
+        log.prepend(div);
+    }
+
+    const entry = document.createElement('div');
+    entry.className = 'log-entry';
+    entry.innerHTML = `<span class="log-icon">${item.label}</span><span>${item.msg}</span>`;
+    log.prepend(entry);
+
+    if (ITEMS.every(i => i.found)) {
+        setTimeout(() => document.getElementById('win-overlay').classList.add('show'), 700);
+    }
+}
+
+function resetGame() {
+    ITEMS.forEach(i => i.found = false);
+    document.getElementById('win-overlay').classList.remove('show');
+    document.getElementById('progress-text').textContent = '0 / 6';
+    document.getElementById('progress-fill').style.width = '0%';
+    document.querySelectorAll('.puzzle-slot').forEach(s => s.classList.remove('found'));
+    document.getElementById('message-log').innerHTML = '<p class="log-empty">Nothing found yet...<br>explore the room!</p>';
+    if (window._p5inst) {
+        window._p5inst.remove();
+    }
+    startSketch();
+}
+
+function startSketch() {
+    window._p5inst = new p5(function(p) {
+        const W = 683, H = 854;
+        let bgImg;
+        let popup = null;
+        let bgMusic;
+        let clickSound;
+
+        p.preload = function() {
+            bgImg = p.loadImage('images/background.PNG');
+            bgMusic = p.loadSound('sound/music.mp3');
+            clickSound = p.loadSound('sound/click.mp3');
+        };
+
+        function getCanvasSize() {
+            let w = Math.min(window.innerWidth - 280, 683);
+            let h = Math.round(w * (854/683));
+            return { w, h };
+        }
+
+        p.setup = function() {
+            let { w, h } = getCanvasSize();
+            let cnv = p.createCanvas(w, h);
+            cnv.parent('canvas-container');
+            p.textFont('Nunito');
+            bgMusic.setVolume(0.4);
+            bgMusic.loop();
+        };
+
+        p.windowResized = function() {
+            let { w, h } = getCanvasSize();
+            p.resizeCanvas(w, h);
+        }
+
+        function scaleItems() {
+            let scaleX = p.width / 683;
+            let scaleY = p.height / 854;
+            return ITEMS.map(item => ({
+                ...item,
+                x: item.x * scaleX,
+                y: item.y * scaleY,
+                w: item.w * scaleX,
+                h: item.h * scaleY
+            }));
+        }
+
+        p.draw = function() {
+            if (bgImg) p.image(bgImg, 0, 0, 683, 854);
+            else { p.background(210, 195, 230); }
+            if (popup) {
+                drawPopup();
+                popup.timer--;
+                if (popup.timer < 70) popup.alpha = p.map(popup.timer, 70, 0, 255, 0);
+                if (popup.timer <= 0) popup = null;
+            }
+
+            // debug
+            ITEMS.forEach((item, i) => {
+                p.noFill();
+                p.stroke(255, 0, 0);
+                p.strokeWeight(2);
+                p.rect(item.x, item.y, item.w, item.h);
+
+                p.noStroke();
+                p.fill(255, 0, 0);
+                p.textSize(11);
+                p.textAlign(p.LEFT, p.TOP);
+                p.text(item.id, item.x + 3, item.y + 3);
+            });
+
+            p.noStroke();
+            p.fill(0, 0, 0, 160);
+            p.rect(4, 4, 180, 22, 6);
+            p.fill(255, 255, 0);
+            p.textSize(11);
+            p.textAlign(p.LEFT, p.CENTER);
+            p.text(`mouse: ${p.mouseX}, ${p.mouseY} canvas: ${p.width}x${p.height}`, 10, 15);
+            // end debug
+        };
+
+        function drawPopup() {
+            let item = popup.item;
+            let a = popup.alpha;
+            let bw = 310, bh = 96;
+            let bx = p.width / 2 - bw / 2;
+            let by = p.height - bh - 18;
+
+            // glass pill?
+            p.noStroke();
+            p.fill(255, 255, 255, a * 0.78);
+            p.rect(bx, by, bw, bh, 48);
+            p.noFill();
+            p.stroke(180, 150, 230, a * 0.65);
+            p.strokeWeight(1.8);
+            p.rect(bx, by, bw, bh, 48);
+
+            // icon
+            p.noStroke();
+            p.textSize(26); p.textAlign(p.LEFT, p.CENTER);
+            p.fill(80, 50, 140, a);
+            p.text(item.label, bx + 18, by + 32);
+
+            // name
+            p.textSize(12.5); p.fill(90, 60, 160, a);
+            p.text(item.name, bx + 54, by + 24);
+
+            // message
+            p.textSize(10.5); p.fill(120, 90, 170, a);
+            p.textLeading(14);
+            p.text(item.msg, bx + 54,  by + 44, bw - 70, bh);
+
+            // found badge
+            p.fill(140, 200, 170, a * 0.9);
+            p.rect(bx + bw - 84, by + 12, 72, 20, 999);
+            p.fill(255, 255, 255, a);
+            p.textSize(9); p.textAlign(p.CENTER, p.CENTER);
+            p.text('Found!', bx + bw - 48, by + 22);
+        }
+
+        p.mousePressed = function() {
+            if (p.getAudioContext().state !== 'running') {
+                p.getAudioContext().resume();
+            }
+            ITEMS.forEach(item => {
+                if (!item.found &&
+                    p.mouseX >= item.x && p.mouseX <= item.x + item.w &&
+                    p.mouseY >= item.y && p.mouseY <= item.y + item.h) {
+                item.found = true;
+                clickSound.play();
+                popup = { item, alpha: 255, timer: 260 };
+                onItemFound(item);
+                }
+            });
+        };
+    });
+}
+
+startSketch();

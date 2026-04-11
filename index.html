@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>jobies</title>
+        <link rel="stylesheet" href="style.css">
+        <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+        <script src="https://cdn.jsdelivr.net/npm/p5@1.11.10/lib/p5.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/p5@1.11.10/lib/addons/p5.sound.min.js"></script>
+    </head>
+    <body>
+        <!--<div class="deco" style="top:7%;left:3%;font-size:24px;animation-delay:0s">
+            ✦
+        </div>
+        <div class="deco" style="top:18%;right:2%;font-size:18px;animation-delay:-3s">
+            ☽
+        </div>
+        <div class="deco" style="bottom:14%;left:5%;font-size:16px;animation-delay:-5.5s">
+            ✦
+        </div>
+        -->
+        <header>
+        </header>
+        
+        <div class="main-layout">
+        
+        <!-- Game -->
+        <div class="game-wrap">
+            <div class="game-frame">
+                <div class="frame-badge">Find all 6 items</div>
+                <div class="game-scroll">
+                    <div id="canvas-container"></div>
+                </div>
+            </div>
+            <div class="frame-divider">
+            <!--<span>☽</span><span style="color:var(--lavender-dark)">💧</span><span>☽</span>-->
+            </div>
+        </div>
+        
+        <!-- Sidebar -->
+        <div class="sidebar">
+        
+            <!-- Puzzle pieces -->
+            <div class="sidebar-card">
+            <div class="sidebar-card-badge">Puzzle Pieces</div>
+            <div class="puzzle-grid" id="puzzle-grid"></div>
+            <div class="progress-wrap">
+                <div class="progress-label">
+                <span>Progress</span>
+                <span id="progress-text">0 / 6</span>
+                </div>
+                <div class="progress-track">
+                <div class="progress-fill" id="progress-fill"></div>
+                </div>
+            </div>
+            </div>
+        
+            <!-- Discovery log -->
+            <div class="sidebar-card">
+            <div class="sidebar-card-badge">Discoveries</div>
+            <div class="message-log" id="message-log">
+                <p class="log-empty">Nothing found yet…<br>explore the room!</p>
+            </div>
+            </div>
+        
+            <!-- How to play -->
+            <div class="sidebar-card">
+            <div class="sidebar-card-badge">How to play</div>
+            <ul class="how-to-play" style="margin-top:8px;">
+                <li>Click to discover every secret</li>
+                <li>Collect all 6 puzzle pieces</li>
+                <li>Complete the picture!</li>
+            </ul>
+            </div>
+        
+        </div>
+        </div>
+        
+        <!-- Win -->
+        <div id="win-overlay">
+        <div class="win-card">
+            <div class="win-stars">★ ★ ★</div>
+            <h2>You Win! ✦</h2>
+            <p>
+                You did it! Thanks for playing Jobies.
+                <br>
+                I love you!
+                <br>
+                You also win McDonald's morning brekky!
+            </p>
+            <button class="btn-replay" onclick="resetGame()">Play Again ☽</button>
+        </div>
+        </div>
+        <script src="script.js"></script>
+    </body>
+</html>
