@@ -300,6 +300,15 @@
     }
     .btn-replay:hover { transform:translateY(-2px); box-shadow:0 8px 24px rgba(140,100,200,.4); }
     .btn-replay:active { transform:scale(.97); }
+
+    .win-puzzle-img {
+        width: 100%;
+        max-width: 320px;
+        border-radius: 16px;
+        border: 2px solid var(--bubble-border);
+        margin-bottom: 20px;
+        box-shadow: var(--shadow-soft);
+    }
  
     /* Floating bg deco */
     .deco {
