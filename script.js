@@ -2,26 +2,30 @@
 const ITEMS = [
     {
         id:'mug', label:'☕', name:'Mug',
+        img: 'images/puzzle_pieces/png/puzzle_piece_1.png',
         msg:"I can't wait to drink coffee and/or tea together. Maybe some fancy wine? (Hopefully Sox doesn't knock it off)",
-        x: 759, y: 1392, w: 81, h: 77,
+        x: 232, y: 430, w: 22, h: 24,
         pieceIdx: 0, found: false
     },
     {
         id:'monitor', label:'🖥️', name:'Monitor',
+        img: 'images/puzzle_pieces/png/puzzle_piece_2.png',
         msg:"I'm excited to watch shows together every night. Severance Season 3! (Mobius can watch with us)",
-        x: 1496, y: 798, w: 656, h: 540,
+        x: 469, y: 259, w: 214, h: 172,
         pieceIdx: 1, found: false
     },
     {
         id:'speaker', label:'🎙️', name:'Speaker',
-        msg:"We can listen to Zach Bryan, Dayglow, and more music together while we game",
-        x: 655, y: 1141, w: 58, h: 65,
+        img: 'images/puzzle_pieces/png/puzzle_piece_3.png',
+        msg:"We can listen to Zach Bryan, Dayglow, and more music together while we game!",
+        x: 204, y: 353, w: 15, h: 25,
         pieceIdx: 2, found: false
     },
     {
         id:'notebook', label:'📓', name:'Notebook',
+        img: 'images/puzzle_pieces/png/puzzle_piece_4.png',
         msg:"We can study/work together while you're working and I'm studying!",
-        x: 1037, y: 1500, w: 119, h: 116,
+        x: 314, y: 454, w: 39, h: 30,
         pieceIdx: 3, found: false
     },
     {
@@ -33,8 +37,9 @@ const ITEMS = [
     },
     {
         id:'snacks', label:'🍿', name:'Snacks',
+        img: 'images/puzzle_pieces/png/puzzle_piece_6.png',
         msg:"Eating snacks and McDonald's while playing League of Legends together will be very fun!!",
-        x: 640, y: 1612, w: 308, h: 177,
+        x: 199, y: 532, w: 107, h: 37,
         pieceIdx: 5, found: false
     }
 ];
@@ -97,6 +102,7 @@ function startSketch() {
         let popup = null;
         let bgMusic;
         let clickSound;
+        let musicStarted;
 
         p.preload = function() {
             bgImg = p.loadImage('images/background.PNG');
@@ -117,7 +123,6 @@ function startSketch() {
             cnv.parent('canvas-container');
             p.textFont('Nunito');
             bgMusic.setVolume(0.4);
-            //bgMusic.loop();
         };
 
         p.windowResized = function() {
@@ -173,18 +178,21 @@ function startSketch() {
         function drawPopup() {
             let item = popup.item;
             let a = popup.alpha;
-            let bw = 310, bh = 96;
+            let bw = 360, bh = 70;
             let bx = p.width / 2 - bw / 2;
-            let by = p.height - bh - 18;
+            let scrollTop = document.querySelector('.game-scroll').scrollTop;
+            let visibleBottom = scrollTop + document.querySelector('.game-scroll').clientHeight;
+            let by = visibleBottom - bh - 18;
+            //let by = p.height - bh - 18;
 
-            // glass pill?
+            // glass pill box shape
             p.noStroke();
             p.fill(255, 255, 255, a * 0.78);
-            p.rect(bx, by, bw, bh, 48);
+            p.rect(bx, by, bw, bh + 10, 48);
             p.noFill();
             p.stroke(180, 150, 230, a * 0.65);
             p.strokeWeight(1.8);
-            p.rect(bx, by, bw, bh, 48);
+            p.rect(bx, by, bw, bh + 10, 48);
 
             // icon
             p.noStroke();
@@ -199,7 +207,7 @@ function startSketch() {
             // message
             p.textSize(10.5); p.fill(120, 90, 170, a);
             p.textLeading(14);
-            p.text(item.msg, bx + 54,  by + 44, bw - 70, bh);
+            p.text(item.msg, bx + 54,  by + 20, bw - 70, bh);
 
             // found badge
             p.fill(140, 200, 170, a * 0.9);
@@ -212,6 +220,10 @@ function startSketch() {
         p.mousePressed = function() {
             if (p.getAudioContext().state !== 'running') {
                 p.getAudioContext().resume();
+            }
+            if (!musicStarted && bgMusic) {
+                bgMusic.loop();
+                musicStarted = true;
             }
             ITEMS.forEach(item => {
                 if (!item.found &&
