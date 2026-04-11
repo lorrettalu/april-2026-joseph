@@ -39,8 +39,61 @@ const ITEMS = [
         id:'snacks', label:'🍿', name:'Snacks',
         img: 'images/puzzle_pieces/png/puzzle_piece_6.png',
         msg:"Eating snacks and McDonald's while playing League of Legends together will be very fun!!",
-        x: 199, y: 532, w: 107, h: 37,
+        x: 199, y: 525, w: 107, h: 43,
         pieceIdx: 5, found: false
+    }
+];
+
+const SECRETS = [
+    {
+        id:'pic1', label:'🌸', name: 'Secret 1',
+        img: 'images/764801036.648420.jpg',
+        msg: "Hello Kitty Cafe! March 27, 2025",
+        x: 446, y: 170, w: 26, h: 34,
+        pieceIdx: 0, found: false
+    },
+    {
+        id: 'pic2', label: '🌙', name: 'Secret 2',
+        img: 'images/IMG_0741.png',
+        msg: 'Park! January 30, 2026',
+        x: 486, y: 161, w: 23, h: 32,
+        pieceIdx: 1, found: false
+    },
+    {
+        id: 'pic3', label: '📸', name: 'Secret 3',
+        img: 'images/IMG_1283.png',
+        msg: 'Mall! June 13, 2022',
+        x: 516, y: 177, w: 24, h: 31,
+        pieceIdx: 2, found: false
+    },
+    {
+        id: 'pic4', label: '📱', name: 'Secret 4',
+        img: 'images/IMG_4346.png',
+        msg: 'a long, long time ago...June 17, 2023',
+        x: 545, y: 140, w: 24, h: 33,
+        pieceIdx: 3, found: false
+
+    },
+    {
+        id: 'pic5', label: '🫧', name: 'Secret 5',
+        img: 'images/IMG_7759.png',
+        msg: 'Medieval Times! March 25, 2025',
+        x: 588, y: 167, w: 23, h: 32,
+        pieceIdx: 4, found: false
+    },
+    {
+        id: 'pic6', label: '🧁', name: 'Secret 6',
+        img: 'images/IMG_8675.png',
+        msg: 'Beach! August 16, 2025',
+        x: 620, y: 149, w: 27, h: 33,
+        pieceIdx: 5, found: false
+    },
+    {
+        id: 'pic7', label: '🦋', name: 'Secret 7',
+        img: 'images/IMG_8678.png',
+        msg: 'Beach Painting hehe August 17, 2025',
+        x: 652, y: 161, w: 29, h: 38,
+        pieceIdx: 6, found: false
     }
 ];
 
@@ -154,6 +207,18 @@ function startSketch() {
 
             // debug
             ITEMS.forEach((item, i) => {
+                p.noFill();
+                p.stroke(255, 0, 0);
+                p.strokeWeight(2);
+                p.rect(item.x, item.y, item.w, item.h);
+
+                p.noStroke();
+                p.fill(255, 0, 0);
+                p.textSize(11);
+                p.textAlign(p.LEFT, p.TOP);
+                p.text(item.id, item.x + 3, item.y + 3);
+            });
+            SECRETS.forEach((item, i) => {
                 p.noFill();
                 p.stroke(255, 0, 0);
                 p.strokeWeight(2);
