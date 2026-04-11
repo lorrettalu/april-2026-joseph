@@ -26,6 +26,7 @@ const ITEMS = [
     },
     {
         id:'controller', label:'🎮', name:'Controller',
+        img: 'images/puzzle_pieces/png/puzzle_piece_5.png',
         msg:"Let's play RE6 and other games in-person together, just like in Santa Barbara!",
         x: 24, y: 278, w: 40, h: 25,
         pieceIdx: 4, found: false
@@ -44,7 +45,7 @@ ITEMS.forEach(item => {
     const slot = document.createElement('div');
     slot.className = 'puzzle-slot';
     slot.id = `slot-${item.pieceIdx}`;
-    slot.innerHTML = `<span class="slot-icon">${item.label}</span><span class="slot-empty">?</span>`;
+    slot.innerHTML = `<img class="slot-img" src="${item.img}" alt="?"/><span class="slot-empty">?</span>`;
     grid.appendChild(slot);
 });
 
@@ -92,12 +93,14 @@ function startSketch() {
     window._p5inst = new p5(function(p) {
         const W = 683, H = 854;
         let bgImg;
+        let puzzle5;
         let popup = null;
         let bgMusic;
         let clickSound;
 
         p.preload = function() {
             bgImg = p.loadImage('images/background.PNG');
+            puzzle5 = p.loadImage('images/puzzle_pieces/png/puzzle_piece_5.png');
             bgMusic = p.loadSound('sound/music.mp3');
             clickSound = p.loadSound('sound/click.mp3');
         };
@@ -114,7 +117,7 @@ function startSketch() {
             cnv.parent('canvas-container');
             p.textFont('Nunito');
             bgMusic.setVolume(0.4);
-            bgMusic.loop();
+            //bgMusic.loop();
         };
 
         p.windowResized = function() {
@@ -159,12 +162,11 @@ function startSketch() {
             });
 
             p.noStroke();
-            p.fill(0, 0, 0, 160);
-            p.rect(4, 4, 180, 22, 6);
+            p.fill(10, 10, 0, 160);
+            p.rect(10, 50, 200, 22, 6);
             p.fill(255, 255, 0);
             p.textSize(11);
-            p.textAlign(p.LEFT, p.CENTER);
-            p.text(`mouse: ${p.mouseX}, ${p.mouseY} canvas: ${p.width}x${p.height}`, 10, 15);
+            p.text(`mouse: ${p.mouseX}, ${p.mouseY} canvas: ${p.width}x${p.height}`, 14, 57);
             // end debug
         };
 

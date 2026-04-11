@@ -81,7 +81,7 @@
       flex-direction: column;
       align-items: center;
       position: relative;
-      margin-top: 14px;
+      margin-top: 20px;
     }
     .game-frame {
       position: relative;
@@ -104,7 +104,7 @@
     }
     .frame-badge {
       position: absolute;
-      top: -14px; left: 24px;
+      top: 14px;
       background: white;
       border: 1.5px solid var(--bubble-border);
       border-radius: 999px;
@@ -114,6 +114,8 @@
       letter-spacing: .04em;
       display: flex; align-items: center; gap: 6px;
       z-index: 5;
+      align-self: flex-start;
+      margin-left: 24px;
     }
     .frame-badge::before {
       content: '';
@@ -195,9 +197,18 @@
       from { opacity:0; transform:scale(.7) rotate(-8deg); }
       to   { opacity:1; transform:scale(1)  rotate(0deg); }
     }
-    .puzzle-slot .slot-icon { font-size: 24px; opacity: 0; transition: opacity .4s; }
-    .puzzle-slot.found .slot-icon { opacity: 1; }
-    .puzzle-slot .slot-empty { font-size: 16px; color: var(--bubble-border); opacity: .6; }
+    .puzzle-slot .slot-img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 10px;
+        opacity: 0;
+        transition: opacity 0.4s;
+        position: absolute;
+        top: 0; left: 0;
+    }
+    .puzzle-slot.found .slot-img { opacity: 1; }
+    .puzzle-slot .slot-empty { font-size: 16px; color: var(--bubble-border); opacity: .6; position: relative; z-index: 1; }
     .puzzle-slot.found .slot-empty { display: none; }
  
     /* Progress */
@@ -226,14 +237,14 @@
     .log-entry {
       background: rgba(255,255,255,.72);
       border: 1.5px solid var(--bubble-border);
-      border-radius: 999px;
+      border-radius: 10px;
       padding: 7px 12px;
       font-size: 11px; font-weight: 600; color: var(--text-main);
       display: flex; align-items: flex-start; gap: 7px;
       animation: floatIn .4s cubic-bezier(.22,.9,.36,1) both;
       line-height: 1.4;
     }
-    .log-entry .log-icon { font-size: 15px; flex-shrink: 0; margin-top: 1px; }
+    .log-entry .log-icon { font-size: 15px; flex-shrink: 0; margin-top: 20px; }
     .log-divider { display: flex; align-items: center; gap: 5px; }
     .log-divider::before,.log-divider::after {
       content:''; flex:1; height:1px;
