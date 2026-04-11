@@ -55,6 +55,21 @@
                 </div>
             </div>
             </div>
+
+            <!-- Secrets -->
+            <div class="sidebar-card">
+                <div class="sidebar-card-badge">Secrets</div>
+                <div class="puzzle-grid" id="secrets-grid"></div>
+                <div class="progress-wrap">
+                    <div class="progress-label">
+                        <span>Secrets</span>
+                        <span id="secrets-progress-text">0 / 7</span>
+                    </div>
+                    <div class="progress-track">
+                        <div class="progress-fill" id="secrets-progress-fill"></div>
+                    </div>
+                </div>
+            </div>
         
             <!-- Discovery log -->
             <div class="sidebar-card">
@@ -91,6 +106,7 @@
                 You also win McDonald's morning brekky!
             </p>
             <button class="btn-replay" onclick="resetGame()">Play Again ☽</button>
+            <button class="btn-close" onclick="document.getElementById('win-overlay').classList.remove('show')">Continue Playing</button>
         </div>
         </div>
         <script src="script.js"></script>

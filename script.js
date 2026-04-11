@@ -107,6 +107,19 @@ ITEMS.forEach(item => {
     grid.appendChild(slot);
 });
 
+// Build Secret Slots
+const secretsGrid = document.getElementById('secrets-grid');
+SECRETS.forEach(secret => {
+    const slot = document.createElement('div');
+    slot.className = 'puzzle-slot secret-slot';
+    slot.id = `secret-slot-${secret.pieceIdx}`;
+    slot.innerHTML = `
+        <img class="slot-img" src="${secret.img}" alt="${secret.name}" />
+        <span class="slot-empty">?</span>
+    `;
+    secretsGrid.appendChild(slot);
+});
+
 function onItemFound(item) {
     document.getElementById(`slot-${item.pieceIdx}`).classList.add('found');
     const found = ITEMS.filter(i => i.found).length;
@@ -139,12 +152,31 @@ function resetGame() {
     document.getElementById('win-overlay').classList.remove('show');
     document.getElementById('progress-text').textContent = '0 / 6';
     document.getElementById('progress-fill').style.width = '0%';
+    document.getElementById('secrets-progress-text').textContent = '0 / 7';
+    document.getElementById('secrets-progress-fill').style.width = '0%';
     document.querySelectorAll('.puzzle-slot').forEach(s => s.classList.remove('found'));
+    document.querySelectorAll('.secret-slot').forEach(s => s.classList.remove('found'));
     document.getElementById('message-log').innerHTML = '<p class="log-empty">Nothing found yet...<br>explore the room!</p>';
     if (window._p5inst) {
         window._p5inst.remove();
     }
     startSketch();
+}
+
+function onSecretFound(secret) {
+    document.getElementById(`secret-slot-${secret.pieceIdx}`).classList.add('found');
+    const found = SECRETS.filter(s => s.found).length;
+    document.getElementById('secrets-progress-text').textContent = `${found} / 7`;
+    document.getElementById('secrets-progress-fill').style.width = `${(found / 7) * 100}%`;
+
+    const log = document.getElementById('message-log');
+    const empty = log.querySelector('.log-empty');
+    if (empty) empty.remove();
+
+    const entry = document.createElement('div');
+    entry.className = 'log-entry';
+    entry.innerHTML = `<span class="log-icon">${secret.label}</span><span>${secret.msg}</span>`;
+    log.prepend(entry);
 }
 
 function startSketch() {
@@ -298,6 +330,16 @@ function startSketch() {
                 clickSound.play();
                 popup = { item, alpha: 255, timer: 260 };
                 onItemFound(item);
+                }
+            });
+            SECRETS.forEach(secret => {
+                if (!secret.found &&
+                    ix >= secret.x && ix <= secret.x + secret.w &&
+                    iy >= secret.y && iy <= secret.y + secret.h) {
+                        secret.found = true;
+                        if (clickSound) clickSound.play();
+                        popup = { item: secret, alpha: 255, timer: 260 };
+                        onSecretFound(secret);
                 }
             });
         };
