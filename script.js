@@ -48,6 +48,7 @@ const SECRETS = [
     {
         id:'pic1', label:'🌸', name: 'Secret 1',
         img: 'images/764801036.648420.jpg',
+        imgFull: 'images/764801036.648420.jpg',
         msg: "Hello Kitty Cafe! March 27, 2025",
         x: 446, y: 170, w: 26, h: 34,
         pieceIdx: 0, found: false
@@ -55,6 +56,7 @@ const SECRETS = [
     {
         id: 'pic2', label: '🌙', name: 'Secret 2',
         img: 'images/IMG_0741.png',
+        imgFull: 'images/IMG_0741.png',
         msg: 'Park! January 30, 2026',
         x: 486, y: 161, w: 23, h: 32,
         pieceIdx: 1, found: false
@@ -62,6 +64,7 @@ const SECRETS = [
     {
         id: 'pic3', label: '📸', name: 'Secret 3',
         img: 'images/IMG_1283.png',
+        imgFull: 'images/IMG_1283.png',
         msg: 'Mall! June 13, 2022',
         x: 516, y: 177, w: 24, h: 31,
         pieceIdx: 2, found: false
@@ -69,6 +72,7 @@ const SECRETS = [
     {
         id: 'pic4', label: '📱', name: 'Secret 4',
         img: 'images/IMG_4346.png',
+        imgFull: 'images/IMG_4346.png',
         msg: 'a long, long time ago...June 17, 2023',
         x: 545, y: 140, w: 24, h: 33,
         pieceIdx: 3, found: false
@@ -77,6 +81,7 @@ const SECRETS = [
     {
         id: 'pic5', label: '🫧', name: 'Secret 5',
         img: 'images/IMG_7759.png',
+        imgFull: 'images/IMG_7759.png',
         msg: 'Medieval Times! March 25, 2025',
         x: 588, y: 167, w: 23, h: 32,
         pieceIdx: 4, found: false
@@ -84,6 +89,7 @@ const SECRETS = [
     {
         id: 'pic6', label: '🧁', name: 'Secret 6',
         img: 'images/IMG_8675.png',
+        imgFull: 'images/IMG_8675.png',
         msg: 'Beach! August 16, 2025',
         x: 620, y: 149, w: 27, h: 33,
         pieceIdx: 5, found: false
@@ -91,6 +97,7 @@ const SECRETS = [
     {
         id: 'pic7', label: '🦋', name: 'Secret 7',
         img: 'images/IMG_8678.png',
+        imgFull: 'images/IMG_8678.png',
         msg: 'Beach Painting hehe August 17, 2025',
         x: 652, y: 161, w: 29, h: 38,
         pieceIdx: 6, found: false
@@ -177,6 +184,11 @@ function onSecretFound(secret) {
     entry.className = 'log-entry';
     entry.innerHTML = `<span class="log-icon">${secret.label}</span><span>${secret.msg}</span>`;
     log.prepend(entry);
+}
+
+function showImageOverlay(imgSrc) {
+    document.getElementById('img-overlay-src').src = imgSrc;
+    document.getElementById('img-overlay').classList.add('show');
 }
 
 function startSketch() {
@@ -334,12 +346,13 @@ function startSketch() {
             });
             SECRETS.forEach(secret => {
                 if (!secret.found &&
-                    ix >= secret.x && ix <= secret.x + secret.w &&
-                    iy >= secret.y && iy <= secret.y + secret.h) {
+                    p.mouseX >= secret.x && p.mouseX <= secret.x + secret.w &&
+                    p.mouseY >= secret.y && p.mouseY <= secret.y + secret.h) {
                         secret.found = true;
                         if (clickSound) clickSound.play();
                         popup = { item: secret, alpha: 255, timer: 260 };
                         onSecretFound(secret);
+                        showImageOverlay(secret.img);
                 }
             });
         };

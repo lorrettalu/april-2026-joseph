@@ -109,6 +109,14 @@
             <button class="btn-close" onclick="document.getElementById('win-overlay').classList.remove('show')">Continue Playing</button>
         </div>
         </div>
+
+        <!-- Image popup overlay -->
+        <div id="img-overlay" onclick="this.classList.remove('show')">
+            <div class="img-overlay-card" onclick="event.stopPropagation()">
+                <img id="img-overlay-src" src="" alt="" />
+                <button class="img-overlay-close" onclick="document.getElementById('img-overlay').classList.remove('show')">✦ Close</button>
+            </div>
+        </div>
         <script src="script.js"></script>
     </body>
 </html>
