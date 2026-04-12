@@ -96,8 +96,13 @@
     }
     .game-scroll {
         overflow-y: scroll;
-        max-height: 90vh;
+        overflow-x: scroll;
+        max-height: 120vh;
+        max-width: 120vh;
         border-radius: 22px;
+    }
+    #canvas-container {
+        display: inline-block;
     }
     #canvas-container canvas {
         display: block;
@@ -421,3 +426,62 @@
       0%,100% { transform:translateY(0) rotate(0deg); }
       50%      { transform:translateY(-16px) rotate(10deg); }
     }
+
+    @media (max-width: 768px) {
+
+    /* Stack game and sidebar vertically */
+    .main-layout {
+        flex-direction: column;
+        align-items: center;
+        padding: 10px 12px 48px;
+        gap: 16px;
+    }
+
+    /* Sidebar goes full width */
+    .sidebar {
+        flex: none;
+        width: 100%;
+        max-width: 500px;
+    }
+
+    /* Puzzle grid gets more columns since we have more width */
+    .puzzle-grid {
+        grid-template-columns: repeat(6, 1fr);  /* all 6 in one row */
+    }
+
+    /* Game frame takes full width */
+    .game-frame {
+        width: 100%;
+        max-height: 60vh;   /* shorter on phone so sidebar is visible below */
+    }
+
+    .game-scroll {
+        max-height: 60vh;
+    }
+
+    /* Win card padding */
+    .win-card {
+        padding: 28px 24px;
+    }
+
+    /* Image overlay sits higher on phone */
+    #img-overlay {
+        padding: 0 0 160px 0;
+    }
+
+    /* Slightly smaller log text */
+    .log-entry {
+        font-size: 10px;
+    }
+}
+
+/* Very small phones */
+@media (max-width: 380px) {
+    .puzzle-grid {
+        grid-template-columns: repeat(3, 1fr);  /* back to 3 columns if too cramped */
+    }
+
+    .win-card h2 {
+        font-size: 2rem;
+    }
+}

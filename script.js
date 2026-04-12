@@ -219,6 +219,11 @@ function showImageOverlay(imgSrc) {
     }, 3000);
 }
 
+function getCanvasSize() {
+    // Just use the image's natural size — scroll handles the rest
+    return { w: IMG_W, h: IMG_H };
+}
+
 function startSketch() {
     window._p5inst = new p5(function(p) {
         const W = 683, H = 854;
