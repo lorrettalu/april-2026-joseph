@@ -137,12 +137,13 @@ function onItemFound(item) {
     const empty = log.querySelector('.log-empty');
     if (empty) empty.remove();
 
+    /*
     if (found > 1) {
         const div = document.createElement('div');
         div.className = 'log-divider';
         div.innerHTML = '<span>☽</span>';
         log.prepend(div);
-    }
+    }*/
 
     const entry = document.createElement('div');
     entry.className = 'log-entry';
@@ -276,6 +277,7 @@ function startSketch() {
                 if (popup.timer <= 0) popup = null;
             }
 
+            /*
             // debug
             ITEMS.forEach((item, i) => {
                 p.noFill();
@@ -308,7 +310,7 @@ function startSketch() {
             p.fill(255, 255, 0);
             p.textSize(11);
             p.text(`mouse: ${p.mouseX}, ${p.mouseY} canvas: ${p.width}x${p.height}`, 14, 57);
-            // end debug
+            // end debug */
         };
 
         function drawPopup() {

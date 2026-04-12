@@ -199,10 +199,6 @@
       flex-direction: column;
       gap: 14px;
       padding-top: 6px;
-      max-height: 90vh;
-      overflow-y: auto;
-      scrollbar-width: thin;
-      scrollbar-color: var(--lavender-dark) transparent;
     }
     .sidebar::-webkit-scrollbar {
         width: 4px;
