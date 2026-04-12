@@ -83,7 +83,7 @@
             <div class="sidebar-card">
             <div class="sidebar-card-badge">How to play</div>
             <ul class="how-to-play" style="margin-top:8px;">
-                <li>Click to discover every secret (hint: polaroid)</li>
+                <li>Click to discover every secret</li>
                 <li>Collect all 6 puzzle pieces</li>
                 <li>Complete the picture!</li>
             </ul>
@@ -111,10 +111,10 @@
         </div>
 
         <!-- Image popup overlay -->
-        <div id="img-overlay" onclick="this.classList.remove('show')">
-            <div class="img-overlay-card" onclick="event.stopPropagation()">
+       <!-- Image popup overlay — no close button needed -->
+        <div id="img-overlay">
+            <div class="img-overlay-card" id="img-overlay-card">
                 <img id="img-overlay-src" src="" alt="" />
-                <button class="img-overlay-close" onclick="document.getElementById('img-overlay').classList.remove('show')">✦ Close</button>
             </div>
         </div>
         <script src="script.js"></script>

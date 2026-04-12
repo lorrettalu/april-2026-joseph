@@ -191,6 +191,33 @@ function showImageOverlay(imgSrc) {
     document.getElementById('img-overlay').classList.add('show');
 }
 
+let imgOverlayTimeout = null;
+
+function showImageOverlay(imgSrc) {
+    const overlay = document.getElementById('img-overlay');
+    const card = document.getElementById('img-overlay-card');
+
+    // Clear any existing timer
+    if (imgOverlayTimeout) {
+        clearTimeout(imgOverlayTimeout);
+        card.classList.remove('fading');
+    }
+
+    // Show it
+    document.getElementById('img-overlay-src').src = imgSrc;
+    overlay.classList.add('show');
+
+    // Start fade out after 3 seconds
+    imgOverlayTimeout = setTimeout(() => {
+        card.classList.add('fading');
+        // Remove after fade animation completes
+        setTimeout(() => {
+            overlay.classList.remove('show');
+            card.classList.remove('fading');
+        }, 600);
+    }, 3000);
+}
+
 function startSketch() {
     window._p5inst = new p5(function(p) {
         const W = 683, H = 854;

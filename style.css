@@ -138,29 +138,26 @@
     #img-overlay {
         display: none;
         position: fixed; inset: 0;
-        background: rgba(100,80,160,.55);
-        backdrop-filter: blur(8px);
         z-index: 200;
-        align-items: center; justify-content: center;
-        padding: 20px;
+        align-items: flex-end; justify-content: center;
+        padding: 0 0 120px 0;
         cursor: pointer;
     }
     #img-overlay.show { display: flex; }
 
     .img-overlay-card {
         background: var(--cream);
-        border: 2.5px solid var(--bubble-border);
-        border-radius: 24px;
-        padding: 20px;
+        border: 1.5px solid var(--bubble-border);
+        border-radius: 20px;
+        padding: 10px;
         box-shadow: 0 12px 48px rgba(120,80,200,.3),
                     inset 0 1px 8px rgba(255,255,255,.8);
         animation: popIn .4s cubic-bezier(.22,.9,.36,1) both;
         display: flex;
         flex-direction: column;
         align-items: center;
-        gap: 16px;
-        max-width: 500px;
-        width: 100%;
+        gap: 8px;
+        width: 140px;
         cursor: default;
     }
 
@@ -184,6 +181,15 @@
     .img-overlay-close:hover {
         background: var(--lavender-light);
         transform: translateY(-2px);
+    }
+
+    /* Fade out animation */
+    .img-overlay-card.fading {
+        animation: fadeOut .6s ease forwards;
+    }
+    @keyframes fadeOut {
+        from { opacity: 1; transform: translateY(0); }
+        to   { opacity: 0; transform: translateY(10px); }
     }
  
     /* ── Sidebar ─────────────────────────────────────────────── */
@@ -319,7 +325,7 @@
       animation: floatIn .4s cubic-bezier(.22,.9,.36,1) both;
       line-height: 1.4;
     }
-    .log-entry .log-icon { font-size: 15px; flex-shrink: 0; margin-top: 20px; }
+    .log-entry .log-icon { font-size: 15px; flex-shrink: 0; margin-top: 5px; }
     .log-divider { display: flex; align-items: center; gap: 5px; }
     .log-divider::before,.log-divider::after {
       content:''; flex:1; height:1px;
