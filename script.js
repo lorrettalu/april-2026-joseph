@@ -219,11 +219,6 @@ function showImageOverlay(imgSrc) {
     }, 3000);
 }
 
-function getCanvasSize() {
-    // Just use the image's natural size — scroll handles the rest
-    return { w: IMG_W, h: IMG_H };
-}
-
 function startSketch() {
     window._p5inst = new p5(function(p) {
         const W = 683, H = 854;
@@ -322,10 +317,24 @@ function startSketch() {
             let item = popup.item;
             let a = popup.alpha;
             let bw = 360, bh = 70;
+            /*
             let bx = p.width / 2 - bw / 2;
             let scrollTop = document.querySelector('.game-scroll').scrollTop;
             let visibleBottom = scrollTop + document.querySelector('.game-scroll').clientHeight;
-            let by = visibleBottom - bh - 18;
+            let by = visibleBottom - bh - 18;*/
+            let gameScroll = document.querySelector('.game-scroll');
+            let scrollTop  = gameScroll.scrollTop;
+            let scrollLeft = gameScroll.scrollLeft;
+
+            // Get the visible height of the scroll container
+            let visibleHeight = Math.min(gameScroll.clientHeight, gameScroll.getBoundingClientRect().height);
+
+            let bx = scrollLeft + (gameScroll.clientWidth / 2) - (bw / 2);
+            let by = scrollTop + visibleHeight - bh - 18;
+
+            // Clamp so it never leaves the canvas
+            bx = Math.max(4, Math.min(bx, p.width  - bw - 4));
+            by = Math.max(4, Math.min(by, p.height - bh - 4));
             //let by = p.height - bh - 18;
 
             // glass pill box shape

@@ -96,9 +96,7 @@
     }
     .game-scroll {
         overflow-y: scroll;
-        overflow-x: scroll;
-        max-height: 120vh;
-        max-width: 120vh;
+        max-height: 90vh;
         border-radius: 22px;
     }
     #canvas-container {
